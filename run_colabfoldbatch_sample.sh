@@ -12,7 +12,7 @@ colabfold_batch \
   --templates \
   --use-gpu-relax \
   --num-models 5 \
-  --model-order 1,2,3,4,5 \
+  --calc-extra-ptm \
   --random-seed ${RANDOMSEED} \
   ${INPUTFILE}.fasta \
   ${OUTPUTDIR}

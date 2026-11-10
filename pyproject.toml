@@ -1,9 +1,10 @@
 [project]
 name = "localcolabfold"
-version = "1.6.1"
+version = "1.6.3"
 description = "ColabFold on your local PC"
 readme = "README.md"
-requires-python = "==3.12.12"
+requires-python = "==3.13.18"
+dependencies = []
 
 [tool.pixi.workspace]
 channels = ["conda-forge", "bioconda"]
@@ -14,12 +15,12 @@ authors = [
 
 [tool.pixi.target.linux-64.dependencies]
 git = "*"
-openmm = "==8.2.0"
-pdbfixer = "==1.10"
+openmm = "==8.3.1"
+pdbfixer = "==1.12.0"
 kalign2 = "==2.04"
 hhsuite = "==3.3.0"
 mmseqs2 = "*"
-numpy = "<=2.1.3"
+numpy = "==2.5.1"
 
 [tool.pixi.target.linux-64.pypi-dependencies]
 colabfold = { git = "git+https://github.com/sokrypton/ColabFold", extras = ["alphafold-minus-jax"] }
@@ -31,29 +32,29 @@ silence_tensorflow = "==1.2.3"
 
 [tool.pixi.target.linux-aarch64.dependencies]
 git = "*"
-openmm = "==8.2.0"
-pdbfixer = "==1.10"
+openmm = "==8.3.1"
+pdbfixer = "==1.12.0"
 kalign2 = "==2.04"
 hhsuite = "==3.3.0"
 mmseqs2 = "*"
-numpy = "<=2.1.3"
+numpy = "==2.5.1"
 
 [tool.pixi.target.linux-aarch64.pypi-dependencies]
 colabfold = { git = "git+https://github.com/sokrypton/ColabFold", extras = ["alphafold-minus-jax"] }
 # colabfold = "==1.5.5"
-jax = { version = "==0.10.1", extras = ["cuda12"] }
+jax = { version = "==0.11.2", extras = ["cuda12"] }
 tensorflow = "==2.21.0"
 tqdm = "==4.66.1"
 silence_tensorflow = "==1.2.3"
 
 [tool.pixi.target.osx-arm64.dependencies]
 git = "*"
-openmm = "==8.2.0"
-pdbfixer = "==1.10"
+openmm = "==8.3.1"
+pdbfixer = "==1.12.0"
 kalign2 = "==2.04"
 hhsuite = "==3.3.0"
 mmseqs2 = "*"
-numpy = "<=2.1.3"
+numpy = "==2.1.3"
 
 [tool.pixi.target.osx-arm64.pypi-dependencies]
 colabfold = { git = "git+https://github.com/sokrypton/ColabFold", extras = ["alphafold-minus-jax"] }
@@ -68,14 +69,15 @@ silence_tensorflow = "==1.2.3"
 setup = { depends-on = ["fix-amin-amax-issue", "fix-tensorflow-warnings", "remove-pixi-cache"] }
 
 fix-amin-amax-issue = """
-sed -i -e "s#a_min#min#g" .pixi/envs/default/lib/python3.12/site-packages/alphafold/model/modules.py && \
-sed -i -e "s#a_max#max#g" .pixi/envs/default/lib/python3.12/site-packages/alphafold/model/modules.py && \
-sed -i -e "s#a_min#min#g" .pixi/envs/default/lib/python3.12/site-packages/alphafold/model/modules_multimer.py && \
-sed -i -e "s#a_max#max#g" .pixi/envs/default/lib/python3.12/site-packages/alphafold/model/modules_multimer.py
+sed -i -e "s#a_min#min#g" .pixi/envs/default/lib/python3.13/site-packages/alphafold/model/modules.py && \
+sed -i -e "s#a_max#max#g" .pixi/envs/default/lib/python3.13/site-packages/alphafold/model/modules.py && \
+sed -i -e "s#a_min#min#g" .pixi/envs/default/lib/python3.13/site-packages/alphafold/model/modules_multimer.py && \
+sed -i -e "s#a_max#max#g" .pixi/envs/default/lib/python3.13/site-packages/alphafold/model/modules_multimer.py
 """
 fix-tensorflow-warnings = """
-sed -i -e "s#from io import StringIO#from io import StringIO\\nfrom silence_tensorflow import silence_tensorflow\\nsilence_tensorflow()#g" .pixi/envs/default/lib/python3.12/site-packages/colabfold/batch.py
+sed -i -e "s#from io import StringIO#from io import StringIO\\nfrom silence_tensorflow import silence_tensorflow\\nsilence_tensorflow()#g" .pixi/envs/default/lib/python3.13/site-packages/colabfold/batch.py
 """
 remove-pixi-cache = """
 rm -rf __pycache__
 """
+

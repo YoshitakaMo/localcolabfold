@@ -41,18 +41,18 @@ LocalColabFold is an installer script designed to make ColabFold functionality a
 
 ## Installation
 
-### For Linux (Ubuntu 22.04 or later is recommended)
+### For Linux (Ubuntu 24.04 or later is recommended)
 
 1. Make sure `curl`, `git`, and `wget` commands are already installed on your PC. If not present, you need install them at first. For Ubuntu, type `sudo apt -y install curl git wget`.
-2. Make sure your Cuda compiler driver is **11.8 or later** (the latest version 12.4 is preferable). If you don't have a GPU or don't plan to use a GPU, you can skip this step:
+2. Make sure your Cuda compiler driver is **12.6 or later** (the latest version 12.4 is preferable). If you don't have a GPU or don't plan to use a GPU, you can skip this step:
 
    ```shell
     $ nvcc --version
       nvcc: NVIDIA (R) Cuda compiler driver
-      Copyright (c) 2005-2022 NVIDIA Corporation
-      Built on Wed_Sep_21_10:33:58_PDT_2022
-      Cuda compilation tools, release 11.8, V11.8.89
-      Build cuda_11.8.r11.8/compiler.31833905_0
+      Copyright (c) 2005-2024 NVIDIA Corporation
+      Built on Tue_Oct_29_23:50:19_PDT_2024
+      Cuda compilation tools, release 12.6, V12.6.85
+      Build cuda_12.6.r12.6/compiler.35059454_0
    ```
 
    DO NOT use `nvidia-smi` to check the version.<br>See [NVIDIA CUDA Installation Guide for Linux](https://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html) if you haven't installed it.
@@ -165,7 +165,7 @@ CAYKTTQANKHIIVACEGNPYVPVHFDASV
 
 **For prediction of multimers, insert `:` between the protein sequences.**
 
-```
+```text
 >1BJP_homohexamer
 PIAQIHILEGRSDEQKETLIREVSEAISRSLDAPLTSVRVIITEMAKGHFGIGGELASKVRR:
 PIAQIHILEGRSDEQKETLIREVSEAISRSLDAPLTSVRVIITEMAKGHFGIGGELASKVRR:
@@ -175,7 +175,7 @@ PIAQIHILEGRSDEQKETLIREVSEAISRSLDAPLTSVRVIITEMAKGHFGIGGELASKVRR:
 PIAQIHILEGRSDEQKETLIREVSEAISRSLDAPLTSVRVIITEMAKGHFGIGGELASKVRR
 ```
 
-```
+```text
 >3KUD_RasRaf_complex
 MTEYKLVVVGAGGVGKSALTIQLIQNHFVDEYDPTIEDSYRKQVVIDGETCLLDILDTAGQEEYSAMRDQ
 YMRTGEGFLCVFAINNTKSFEDIHQYREQIKRVKDSDDVPMVLVGNKCDLAARTVESRQAQDLARSYGIP
